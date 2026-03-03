@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SS1 BIKE RENTALS - Complete System</title>
+    <style>
+        :root { --main-gold: #FFD700; --whatsapp-green: #25D366; --danger-red: #ff3333; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f4f4; color: #333; }
+        
+        /* Navigation Tabs */
+        .tab-menu { background: #222; display: flex; flex-wrap: wrap; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .tab-link { color: white; padding: 15px 20px; text-decoration: none; cursor: pointer; border: none; background: none; font-weight: bold; flex-grow: 1; }
+        .tab-link:hover, .tab-link.active { background: var(--main-gold); color: #000; }
+
+        .pillar-content { display: none; padding: 20px; animation: fadeIn 0.5s; max-width: 900px; margin: auto; }
+        .active-pillar { display: block; }
+
+        /* Pillar 1: Hero with Fail-Safe Image */
+        .hero { 
+            background: #2c3e50; color: white; text-align: center; 
+            padding: 100px 20px; border-bottom: 8px solid var(--main-gold);
+            /* Priority 1: Your Image | Priority 2: Professional Web Bike Image */
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                              url('IMG_20260303_074916.jpg'), 
+                              url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=1000');
+            background-size: cover; background-position: center;
+        }
+
+        /* Pillar 3: About & Diagram */
+        .diagram-container { display: flex; justify-content: space-around; align-items: center; background: #fff; padding: 30px; border-radius: 15px; margin: 20px 0; border: 1px solid #ddd; flex-wrap: wrap; }
+        .step-box { width: 180px; padding: 20px; border: 2px dashed #333; border-radius: 10px; background: #fffdf0; position: relative; margin: 10px; }
+        .arrow { font-size: 24px; color: var(--main-gold); }
+
+        /* Pillar 5: Booking */
+        .price-card { background: white; border: 1px solid #ddd; padding: 30px; border-radius: 15px; max-width: 500px; margin: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .mandatory-box { background: #ffe6e6; border: 3px solid var(--danger-red); padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 20px; color: var(--danger-red); font-weight: bold; font-size: 1.1rem; }
+
+        /* Pillar 6: Terms */
+        .terms-grid { background: white; padding: 30px; border-radius: 15px; column-count: 1; line-height: 1.8; }
+        .terms-grid li { margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+
+        /* Pillar 9: Signature */
+        .footer { text-align: center; padding: 50px; background: #111; color: white; }
+        .profile-circle { width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--main-gold); margin: 0 auto 15px; overflow: hidden; background: #444; }
+        .rainbow-name { font-size: 28px; font-weight: bold; background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; display: inline-block; }
+
+        @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+    </style>
+</head>
+<body>
+
+    <div class="tab-menu">
+        <button class="tab-link active" onclick="openPillar(event, 'p1')">HOME</button>
+        <button class="tab-link" onclick="openPillar(event, 'p3')">ABOUT & MAP</button>
+        <button class="tab-link" onclick="openPillar(event, 'p5')">BOOKING</button>
+        <button class="tab-link" onclick="openPillar(event, 'p6')">TERMS</button>
+        <button class="tab-link" onclick="openPillar(event, 'p8')">REVIEWS</button>
+    </div>
+
+    <div id="p1" class="pillar-content active-pillar">
+        <div class="hero">
+            <h2 style="color: var(--main-gold); letter-spacing: 2px;">🙏 Lord Venkateswara Swamy Blessings 🙏</h2>
+            <h1 style="font-size: 3.5rem; margin: 10px 0;">SS1 BIKE RENTALS</h1>
+            <p style="font-size: 1.3rem;">Reliable Bike Rentals in Tirupati for your Divine Journey</p>
+        </div>
+        <div style="text-align:center; padding: 50px 20px;">
+            <div style="background:white; display:inline-block; padding: 20px 40px; border-radius: 50px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                <span style="color: #666;">Weather: <b>32°C</b></span> &nbsp; | &nbsp; 
+                <span style="color: var(--danger-red);">Tirumala Crowd Wait: <b>18-20 Hours</b></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="p3" class="pillar-content">
+        <h2 style="text-align:center;">Welcome to SS1 Bike Rentals</h2>
+        <p style="font-size: 1.1rem; text-align: justify;">Your trusted partner for safe, affordable, and comfortable bike rental services in Tirupati. We provide high-quality two-wheelers for pilgrims and travelers. Ride Easy, Ride Safe, Ride Smart!</p>
+        
+        <h3 style="text-align:center; margin-top:40px;">3 Simple Steps to Reach Us</h3>
+        <div class="diagram-container">
+            <div class="step-box"><b>STEP 1</b><br>Exit Tirupati Bus Stand Main Gate</div>
+            <div class="arrow">➜</div>
+            <div class="step-box"><b>STEP 2</b><br>Cross to Sandhya Theatre Complex</div>
+            <div class="arrow">➜</div>
+            <div class="step-box"><b>STEP 3</b><br>Locate <b>Shop No. 8</b></div>
+        </div>
+        <p style="text-align:center;"><b>Address:</b> Shop no 8, Sandhya Theatre Complex, near bus stand, Tirupati 517501.</p>
+    </div>
+
+    <div id="p5" class="pillar-content">
+        <div class="mandatory-box">⚠️ ORIGINAL DL AND AADHAR CARD ARE MANDATORY</div>
+        <div class="price-card">
+            <h3 style="text-align:center;">Select Your Ride (24 Hours)</h3>
+            <select id="bikeSelect" style="width:100%; padding:12px; margin: 10px 0; border-radius: 5px;">
+                <optgroup label="Standard - ₹500">
+                    <option>Suzuki Access</option><option>Yamaha Fascino</option>
+                    <option>Honda Activa</option><option>TVS Jupiter</option>
+                </optgroup>
+                <optgroup label="Premium - ₹700">
+                    <option>Honda Shine</option><option>Bajaj Pulsar</option>
+                </optgroup>
+            </select>
+            <p style="font-size: 0.9rem; color: #777;">* Note: Pricing is fixed for 24-hour duration.</p>
+            <button onclick="window.open('https://wa.me/917799699920')" style="width:100%; padding:15px; background: var(--whatsapp-green); color:white; border:none; border-radius: 5px; font-weight:bold; cursor:pointer; font-size:1.1rem;">BOOK VIA WHATSAPP</button>
+        </div>
+    </div>
+
+    <div id="p6" class="pillar-content">
+        <h2 style="text-align:center;">Terms & Conditions</h2>
+        <ul class="terms-grid">
+            <li>1. Refundable deposit of <b>₹1,000</b>.</li>
+            <li>2. Age <b>18+</b> with valid DL (No DL = No Bike).</li>
+            <li>3. Submit <b>Original Physical DL & Aadhar Card</b>.</li>
+            <li>4. <b>Don't drunk and drive.</b></li>
+            <li>5. Helmet compulsory for the rider.</li>
+            <li>6. Penalty of <b>₹500</b> for helmet damage/loss.</li>
+            <li>7. Customer 100% responsible for <b>vehicle damage</b>.</li>
+            <li>8. Minimum fuel provided; customer refuels.</li>
+            <li>9. Late return: <b>₹50 per hour</b>.</li>
+            <li>10. Rider responsible for all <b>traffic challans</b>.</li>
+        </ul>
+    </div>
+
+    <div id="p8" class="pillar-content">
+        <h2 style="text-align:center;">Share Your Divine Journey</h2>
+        <div class="price-card">
+            <input type="text" placeholder="Full Name" style="width:95%; padding:12px; margin-bottom:15px; border:1px solid #ddd;">
+            <textarea placeholder="Tell us about your experience..." style="width:95%; height:120px; padding:12px; border:1px solid #ddd;"></textarea>
+            <button style="background:#222; color:white; padding:12px 30px; border:none; border-radius:5px; cursor:pointer; margin-top:10px;">Post Review</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="profile-circle">
+            <img src="FB_IMG_1768013724646.jpg" alt="DVM" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3135/3135715.png'">
+        </div>
+        <div class="rainbow-name" onclick="alert('Developer: Dondapati Manikanta\nTitle: Senior Consultant\nContact: 8333033390')">DVM Chowdary</div>
+        <p style="font-size:0.8rem; margin-top:10px; opacity:0.6;">© 2026 SS1 BIKE RENTALS - All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function openPillar(evt, pillarId) {
+            var i, content, links;
+            content = document.getElementsByClassName("pillar-content");
+            for (i = 0; i < content.length; i++) { content[i].style.display = "none"; }
+            links = document.getElementsByClassName("tab-link");
+            for (i = 0; i < links.length; i++) { links[i].className = links[i].className.replace(" active", ""); }
+            document.getElementById(pillarId).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+    </script>
+</body>
+</html>
